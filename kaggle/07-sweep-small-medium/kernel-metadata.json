@@ -1,0 +1,14 @@
+{
+  "id": "desireechingwaru/tsn-sweep-small-medium",
+  "title": "tsn sweep small medium",
+  "code_file": "script.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

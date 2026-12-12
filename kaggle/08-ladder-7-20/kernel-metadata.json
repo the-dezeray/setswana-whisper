@@ -1,0 +1,14 @@
+{
+  "id": "desireechingwaru/tsn-ladder-7-20",
+  "title": "tsn ladder 7 20",
+  "code_file": "script.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

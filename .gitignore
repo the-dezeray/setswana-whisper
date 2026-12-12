@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# caches and audio
+*.i16
+*.flac
+*.wav
+data/
+preflight/anv_csv/
+preflight/nchlt_parquet/
+preflight/sweep_out/
+release/build_release.py
+
+# credentials and local state
+.env
+*.token
+.kaggle/
+logs/watch_*.ps1
+logs/*_watch.log
+logs/ladder_watch.log
+logs/ladder_early.log
+logs/early/
+
+# OS
+Thumbs.db
+.DS_Store

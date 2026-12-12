@@ -1,0 +1,39 @@
+{
+  "eligible": {
+    "clips": 55673,
+    "hours": 146.26,
+    "speakers": 413,
+    "scripted_pct": 77.4
+  },
+  "rungs": [
+    {
+      "hours": 7.64,
+      "clips": 2396,
+      "speakers": 41,
+      "scripted_pct": 96.5,
+      "domains": 8
+    },
+    {
+      "hours": 20.0,
+      "clips": 6088,
+      "speakers": 91,
+      "scripted_pct": 86.2,
+      "domains": 8
+    },
+    {
+      "hours": 40.0,
+      "clips": 11640,
+      "speakers": 194,
+      "scripted_pct": 59.4,
+      "domains": 8
+    },
+    {
+      "hours": 60.01,
+      "clips": 17311,
+      "speakers": 288,
+      "scripted_pct": 52.3,
+      "domains": 8
+    }
+  ],
+  "speaker_blocks": 2043
+}
