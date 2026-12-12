@@ -73,7 +73,7 @@ Automation replaces the Colab MCP: `kaggle kernels push` / `status` / `output`.
 
 - CLI: `uv tool install --with six kaggle` -> Kaggle CLI 2.2.5 (`six` needed, the default install is broken).
 - Kaggle user `desireechingwaru`, HF user `NomorePoker`.
-- `kaggle/01-cache/`: builds the int16 audio cache. First attempt failed: gated dataset needs auth, and **script kernels cannot reach the Kaggle secrets service** â€” the HF token is embedded in the script instead.
+- `kaggle/01-cache/`: builds the int16 audio cache. First attempt failed: gated dataset needs auth, and **script kernels cannot reach the Kaggle secrets service** — the HF token is embedded in the script instead.
 - Cache v2 result: **train 3000 clips / 7.64 h / 29 speakers**, dev 300 clips / 0.61 h / **3 speakers**, 0 skipped, build time 950 s.
 - `kernel_sources` with a *script* kernel mounts an empty dir (`/kaggle/input/notebooks/<user>` empty), so the cache is shipped as a private Kaggle Dataset `desireechingwaru/tsn-cache` instead; kernels read `/kaggle/input/tsn-cache`.
 - `kaggle kernels output` needs `--file-pattern "\.json$"` to skip the 880 MB audio; full-output pulls exceed 5 min.
@@ -130,7 +130,7 @@ data and dev clips. Two script kernels, both pushed and running in parallel (2 G
 | `tsn-sweep-small-medium` | small, medium | 1,000 steps, eff. batch 16; small AdamW, medium Adafactor 4x4 (T4 memory) |
 
 - Data: in-run ANV cache, 3,000 clips / 7.64 h / 29 speakers, `buffer 100`.
-- Dev: 300 clips / 0.68 h / 8 speakers, `buffer 500` â€” exactly the `02-eval2` config, so the
+- Dev: 300 clips / 0.68 h / 8 speakers, `buffer 500` — exactly the `02-eval2` config, so the
   10.55 / 4.50 turbo-tsn teacher is directly comparable. SHA-256 of the dev transcript list is
   printed in every kernel as a fingerprint; the sweep is invalid if the two disagree.
 - Each kernel runs zero-shot first (greedy, auto language and forced `swahili`) on the full dev,
@@ -150,18 +150,18 @@ Both kernels completed. Dev fingerprints match across kernels (`train 2aa0f746ce
 
 | Model | Params | Steps | Train min | Greedy WER | CER | 95% CI | Beam 5 | Zero-shot auto / swahili |
 |---|---|---|---|---|---|---|---|---|
-| tiny | 37.8 M | 1,000 | 22.8 | 24.44 | 10.47 | 21.2â€“27.4 | 25.09 | 147.5 / 128.6 |
-| base | 72.6 M | 1,000 | 48.1 | 22.33 | 10.14 | 19.6â€“25.1 | 23.63 | 127.0 / 124.9 |
-| small | 241.7 M | 872 * | 150.0 | 20.03 | 8.12 | 17.5â€“22.3 | 20.68 | 144.9 / 124.3 |
-| medium | 763.9 M | 654 * | 360.4 | **17.71** | **6.92** | 15.4â€“20.1 | 19.14 | 140.4 / 119.3 |
-| turbo-tsn | 809 M | â€” | â€” | **10.55** | **4.50** | â€” | 12.01 | â€” |
+| tiny | 37.8 M | 1,000 | 22.8 | 24.44 | 10.47 | 21.2–27.4 | 25.09 | 147.5 / 128.6 |
+| base | 72.6 M | 1,000 | 48.1 | 22.33 | 10.14 | 19.6–25.1 | 23.63 | 127.0 / 124.9 |
+| small | 241.7 M | 872 * | 150.0 | 20.03 | 8.12 | 17.5–22.3 | 20.68 | 144.9 / 124.3 |
+| medium | 763.9 M | 654 * | 360.4 | **17.71** | **6.92** | 15.4–20.1 | 19.14 | 140.4 / 119.3 |
+| turbo-tsn | 809 M | — | — | **10.55** | **4.50** | — | 12.01 | — |
 
 `*` stopped by the time caps (small 2.5 h, medium 6.0 h). Small was still improving at its last eval
-(22.2 at step 750); medium improved 24.0 â†’ 19.5 between steps 250 and 500.
+(22.2 at step 750); medium improved 24.0 → 19.5 between steps 250 and 500.
 
-- Beam search lost 0.7â€“1.9 WER at every size on 300 clips â€” the earlier small gain was a 100-clip artefact.
-- Zero-shot is 119â€“148 WER: stock Whisper has no Setswana; fine-tuning is mandatory.
-- The curve is shallow: 38 M â†’ 764 M buys 6.7 WER, and medium is still 7.2 behind the free teacher.
+- Beam search lost 0.7–1.9 WER at every size on 300 clips — the earlier small gain was a 100-clip artefact.
+- Zero-shot is 119–148 WER: stock Whisper has no Setswana; fine-tuning is mandatory.
+- The curve is shallow: 38 M → 764 M buys 6.7 WER, and medium is still 7.2 behind the free teacher.
   At 7.6 h the bottleneck is data, not capacity.
 - whisper-small improves from 27.7 (1,000 clips / 100-clip dev / 250 steps) to 20.0
   (3,000 clips / 300-clip dev / 872 steps).
@@ -172,7 +172,7 @@ Both kernels completed. Dev fingerprints match across kernels (`train 2aa0f746ce
 - Quota after the sweep: 23.58 h used, 6.42 h left (refresh 12 Dec).
 - Report page 7 updated: projections replaced with these measurements; PDF regenerated 10 Dec.
 
-## Pre-flight for the data ladder (12 Dec 2026) â€” CPU only
+## Pre-flight for the data ladder (12 Dec 2026) — CPU only
 
 Everything below was measured locally from the ANV metadata CSVs
 (`dev|train|dev_test/tsn/meta.csv` + `transcripts.csv`, downloaded from the gated repo)
@@ -182,14 +182,14 @@ and the NCHLT test parquet. Scripts: `preflight/anv_splits.py`, `preflight/ladde
 **1. Corrected corpus size.** The "215 h / 9.17 s per clip" figure in `conversation-1.md` was wrong:
 it extrapolated from the 3,000-clip cache, which is biased toward short scripted clips. Actual `tsn`:
 
-| split | clips | speakers | raw hours | filter-eligible (1.5â€“20 s + rate) |
+| split | clips | speakers | raw hours | filter-eligible (1.5–20 s + rate) |
 |---|---|---|---|---|
 | train | 84,390 | 413 | 425.80 | 55,673 clips / 146.26 h |
 | dev | 4,949 | 24 | 24.95 | 3,316 clips / 7.76 h |
 | dev_test | 5,269 | 25 | 25.78 | 3,587 clips / 9.00 h |
 
-The recipe's 1.5â€“20 s filter is what limits training data, not the corpus. 146 h is the real ceiling
-for this recipe. Raw p90 durations are 40â€“45 s, so long-form audio is most of the hours and is
+The recipe's 1.5–20 s filter is what limits training data, not the corpus. 146 h is the real ceiling
+for this recipe. Raw p90 durations are 40–45 s, so long-form audio is most of the hours and is
 currently unused.
 
 **2. Speaker-disjointness: PASS.** Pairwise speaker overlap is **0** for train/dev, train/dev_test and
@@ -203,21 +203,21 @@ Note the `desireechingwaru/tsn-cache` Kaggle dataset's `dev.json` is a **differe
 and must not be used for the anchor; the sweep's own manifests are the authority.
 
 **4. The stream is speaker-clustered, and rung composition drifts.** The sweep's dev has 8 speakers
-and the 3,000-clip train cache has 29 (log: 6â†’11â†’14â†’19â†’24â†’29 per 500 clips). Replaying the order
+and the 3,000-clip train cache has 29 (log: 6→11→14→19→24→29 per 500 clips). Replaying the order
 offline gives the composition of each rung, which is a confound to report rather than hide:
 
 | rung | clips | speakers | scripted share |
 |---|---|---|---|
 | 7.6 h (3,000) | 3,000 | 29 (measured) | ~96% |
-| 20 h | ~7,000 | ~70â€“90 | ~86% |
-| 40 h | ~13,000 | ~150â€“195 | ~59% |
+| 20 h | ~7,000 | ~70–90 | ~86% |
+| 40 h | ~13,000 | ~150–195 | ~59% |
 
 So higher rungs add speakers and unscripted audio at the same time as hours. If WER improves anyway,
 the conclusion is safe; if it is flat, the confound is the first explanation to check.
 
 **5. NCHLT test is the official suite: PASS.** `danielshaps/nchlt_speech_tsn` test = 2,889 clips,
-**8 speakers (IDs 500â€“507, 4F/4M)**, 2.76 h, max 14.64 s, CC BY 3.0, zero empty transcripts.
-Train = 55,515 clips from **202 speakers (IDs 001â€“202)**; train âˆ© test = **0 speakers**, and
+**8 speakers (IDs 500–507, 4F/4M)**, 2.76 h, max 14.64 s, CC BY 3.0, zero empty transcripts.
+Train = 55,515 clips from **202 speakers (IDs 001–202)**; train ∩ test = **0 speakers**, and
 202 + 8 = 210, the corpus's documented speaker count. That is the held-out-set design of the NCHLT
 corpus, and the parquet is the original 2014 release (Barnard et al.). Verified with DuckDB over
 HTTP (`preflight/nchlt_train_speakers.py`), no full download needed. `train` is not used this phase.
@@ -232,7 +232,7 @@ HTTP (`preflight/nchlt_train_speakers.py`), no full download needed. `train` is 
 | `desireechingwaru/tsn-ladder-7-20` | small @ 7.64 h then 20 h, 1,000 steps each | ~7 |
 | `desireechingwaru/tsn-ladder-40` | small @ 40 h + base @ 40 h, 1,000 steps | ~5.5 |
 
-Design: one deterministic stream (seed 42, buffer 100), rungs are strict prefixes, 1,000 steps Ã—
+Design: one deterministic stream (seed 42, buffer 100), rungs are strict prefixes, 1,000 steps ×
 effective batch 16 for every rung, greedy decode, anchor (300 clips) + NCHLT test (2,889) for every
 model. Both the dataset revision and the NCHLT revision are pinned:
 ANV `9e95988ca3349524dfdf6c16a5b94a085001f591`, NCHLT `3d186f09f2e7c3fc433ab5deb2e9e20412830074`.
@@ -240,7 +240,98 @@ The 3,000-clip prefix is gated on the train fingerprint and the anchor on the de
 drifted dataset aborts the kernel instead of producing an incomparable number.
 Per-utterance hypotheses are written to `utt_*.json` for speaker-clustered bootstrap and error analysis.
 
-Generator: `kaggle/_gen_ladder.py`. Watcher: `logs/watch_ladder.ps1` â†’ `logs/ladder_summary.txt`.
+Generator: `kaggle/_gen_ladder.py`. Watcher: `logs/watch_ladder.ps1` → `logs/ladder_summary.txt`.
 
 
 
+## Failure: JSON literal in Python source (13 Dec 2026, 00:49)
+
+The ladder kernel finally started after **2 h 13 min** in the free-GPU queue and died **1.5 s** later:
+
+```
+File "/kaggle/src/script.py", line 30, in <module>
+    "first": true
+NameError: name 'true' is not defined. Did you mean: 'True'?
+```
+
+- **Cause:** `kaggle/_gen_ladder.py` embedded the run config with `json.dumps`, which emits JSON
+  `true`. The target is Python source, so the literal must be `True`. `true` is a legal Python
+  identifier, so `py_compile` passed and nothing failed until the interpreter executed the line.
+- **Cost:** 0.00 GPU hours (it died before touching CUDA), but a lost queue position of ~2 h.
+- **Fix:** generate with `pprint.pformat` (Python literals) and add an AST gate that parses every
+  generated kernel and rejects `true`/`false`/`null` Name nodes before push. Fail locally, not after
+  a two-hour queue.
+- **Re-pushed** as version 2 at 00:51.
+
+Also observed: deleting the teacher kernel at 00:36 did **not** unblock the queue; the ladder
+started on its own 13 min later. The 2-session cap was never the problem — it was a plain platform
+queue. Do not delete kernels to "unblock" again.
+
+The quota check after the failure read 0.00 h used, which confirms a 1.5 s crash is not billed.
+
+## Failure: NCHLT audio decoded through librosa, every clip silently skipped (13 Dec 2026, 01:00)
+
+The first real run of the teacher and ladder kernels produced this:
+
+```
+anchor: 300 clips, 0.68 h, 8 speakers, fp 1be8cd6ef00869d6     <- PASS
+nchlt test: 0 clips, 0.00 h, 0 speakers (5s)
+ValueError: cannot mmap an empty file
+```
+
+- **What worked:** the ANV anchor rebuilt exactly and matched its fingerprint on Kaggle. That gate is
+  now confirmed against real infrastructure, not just locally.
+- **Cause:** `datasets` decodes the `Audio` feature with **librosa** when `decode=True` (the default).
+  librosa is not installed (the `datasets[audio]` extra did not pull it), so every `ex["audio"]`
+  raised `ImportError`. The build loop's broad `except Exception: continue` swallowed all 2,889
+  failures, wrote a zero-byte `.i16` file, and the memmap then crashed.
+- **Fix:** cast the NCHLT column with `Audio(decode=False)` and decode the raw bytes with soundfile,
+  which the loader already supports. The loader also accepts an already-decoded `array` now, so
+  either path works.
+- **Guard:** a build that yields zero clips now raises with the failure count instead of continuing.
+  This class of silent-skip bug cannot reach the memmap again.
+- **Verified offline** against the real parquet before re-pushing: 2,889 rows, 50/50 clips decoded,
+  sample counts exact to 0.000% of the stated duration, no librosa required
+  (`preflight/test_load_16k.py`).
+- **Cost:** about 8 minutes per kernel, roughly 0.27 GPU hours.
+
+Unrelated but worth recording: the local disk hit zero free space during the offline test, which
+surfaced as a `MemoryError` in the watcher and an `OSError: No space left on device` in datasets.
+Cleaning 3 GB of NCHLT parquet and stale kernel downloads fixed it. Local disk pressure looks like
+memory pressure and is worth checking first next time.
+
+## Result: teacher audit on external data (13 Dec 2026, 01:36)
+
+Frozen `dsfsi-anv/whisper-large-v3-turbo-anv-tsn`, no training, greedy decode, 0.39 h wall.
+Anchor fingerprint `1be8cd6ef00869d6` matched on Kaggle, so this is the same 300 clips as every
+earlier number.
+
+| test | clips | decode | WER | CER | 95% CI |
+|---|---|---|---|---|---|
+| ANV anchor (in-domain) | 300 | greedy, auto | **10.55** | 4.50 | 5.35–15.96 |
+| ANV anchor | 300 | greedy, forced swahili | 10.72 | 4.67 | 5.35–16.28 |
+| NCHLT test (external) | 2,889 | greedy, auto | **24.30** | 11.27 | 20.55–29.11 |
+
+- The anchor number reproduces **10.55 / 4.50 exactly**, two days and one rewrite later. Same audio,
+  same decode, same result: the harness is stable.
+- The teacher loses **13.75 WER** out of domain. Its in-domain skill is substantially ANV-specific.
+- NCHLT by speaker spreads 17.15–35.91 WER, so the 8-speaker mean hides roughly a 2x range:
+
+| speaker | clips | WER | CER |
+|---|---|---|---|
+| 500 | 302 | 33.59 | 16.04 |
+| 501 | 337 | 17.15 | 4.87 |
+| 502 | 326 | 18.43 | 6.03 |
+| 503 | 375 | 23.65 | 10.91 |
+| 504 | 355 | 23.69 | 9.78 |
+| 505 | 387 | 35.91 | 25.10 |
+| 506 | 405 | 21.40 | 10.11 |
+| 507 | 402 | 21.10 | 6.87 |
+
+- **KD implication:** the decision rule compares student and teacher on the *same* test. On NCHLT the
+  teacher sits at 24.30, not 10.55, so the headroom is much smaller than the in-domain gap implies.
+  If a 40 h student lands below 24.30 on NCHLT, that is a "no KD" signal. If it lands 3+ above, the
+  CE vs CE+KD ablation is justified, but the teacher's OOD weakness predicts only a partial transfer.
+- Cost: 0.39 GPU h. Quota after: 0.72 h used.
+
+Analysis: `report/ladder_analysis.py` → `logs/ladder_tables.md` (per-speaker table included).

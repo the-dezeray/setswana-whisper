@@ -1,0 +1,46 @@
+{
+  "dataset": "teacher-audit",
+  "teacher": "dsfsi-anv/whisper-large-v3-turbo-anv-tsn",
+  "anchor_n": 300,
+  "anchor_hours": 0.68,
+  "anchor_speakers": 8,
+  "anchor_fp": "1be8cd6ef00869d6",
+  "nchlt_n": 2889,
+  "nchlt_hours": 2.76,
+  "evals": {
+    "anchor_greedy_auto": {
+      "wer": 10.55,
+      "cer": 4.5,
+      "ci95": [
+        5.35,
+        15.96
+      ],
+      "n": 300,
+      "beams": 1,
+      "language": null
+    },
+    "anchor_greedy_placeholder": {
+      "wer": 10.72,
+      "cer": 4.67,
+      "ci95": [
+        5.35,
+        16.28
+      ],
+      "n": 300,
+      "beams": 1,
+      "language": "swahili"
+    },
+    "nchlt_greedy_auto": {
+      "wer": 24.3,
+      "cer": 11.27,
+      "ci95": [
+        20.55,
+        29.11
+      ],
+      "n": 2889,
+      "beams": 1,
+      "language": null
+    }
+  },
+  "wall_hours": 0.39
+}
