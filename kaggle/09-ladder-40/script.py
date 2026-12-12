@@ -93,7 +93,12 @@ def keep(duration, transcript):
 
 
 def load_16k(audio):
-    if audio.get("bytes"):
+    # load_dataset decodes Audio by default, so the common case is an "array";
+    # ANV is cast to decode=False and arrives as raw "bytes".
+    if audio.get("array") is not None:
+        wav = np.asarray(audio["array"], dtype=np.float32)
+        sr = int(audio.get("sampling_rate") or 16000)
+    elif audio.get("bytes"):
         wav, sr = sf.read(io.BytesIO(audio["bytes"]), dtype="float32")
     else:
         wav, sr = sf.read(audio["path"], dtype="float32")
@@ -200,12 +205,17 @@ def build_train_ladder(max_hours):
 def build_nchlt():
     i16p = os.path.join(WORK, "nchlt_test.i16")
     ds = load_dataset(NCHLT, split="test", revision=NCHLT_REV)
+    # datasets decodes Audio through librosa, which is not always installed; keep raw
+    # bytes and let soundfile handle the decode so this cannot fail silently.
+    ds = ds.cast_column("audio", Audio(decode=False))
     clips, off, t0 = [], 0, time.time()
+    fails = 0
     with open(i16p, "wb") as f:
         for ex in ds:
             try:
                 a = i16(load_16k(ex["audio"]))
             except Exception:
+                fails += 1
                 continue
             text = norm(ex["text"])
             if not text:
@@ -214,8 +224,11 @@ def build_nchlt():
             clips.append({"offset": off, "length": int(len(a)), "text": text,
                           "speaker": str(ex.get("speaker_id")), "type": "nchlt"})
             off += len(a)
+    if not clips:
+        raise SystemExit(f"nchlt build produced 0 clips ({fails} decode failures)")
     print(f"nchlt test: {len(clips)} clips, {off/16000/3600:.2f} h, "
-          f"{len({c['speaker'] for c in clips})} speakers ({time.time()-t0:.0f}s)", flush=True)
+          f"{len({c['speaker'] for c in clips})} speakers, {fails} failed "
+          f"({time.time()-t0:.0f}s)", flush=True)
     return {"clips": clips, "i16": i16p, "hours": off / 16000 / 3600}
 
 
