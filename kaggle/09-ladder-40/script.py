@@ -17,28 +17,22 @@ import os, sys, json, time, io, re, unicodedata, subprocess, hashlib, random, gc
 import numpy as np
 from math import gcd
 
-RUNGS = [
- {
-  "tag": "h40",
-  "model_id": "openai/whisper-small",
-  "lr": 3e-05,
-  "batch": 8,
-  "accum": 2,
-  "optim": "adamw_torch",
-  "max_hours": 4.0,
-  "hours": 40.0
- },
- {
-  "tag": "h40-base",
-  "model_id": "openai/whisper-base",
-  "lr": 5e-05,
-  "batch": 8,
-  "accum": 2,
-  "optim": "adamw_torch",
-  "max_hours": 2.0,
-  "hours": 40.0
- }
-]
+RUNGS = [{'tag': 'h40',
+  'model_id': 'openai/whisper-small',
+  'lr': 3e-05,
+  'batch': 8,
+  'accum': 2,
+  'optim': 'adamw_torch',
+  'max_hours': 4.0,
+  'hours': 40.0},
+ {'tag': 'h40-base',
+  'model_id': 'openai/whisper-base',
+  'lr': 5e-05,
+  'batch': 8,
+  'accum': 2,
+  'optim': 'adamw_torch',
+  'max_hours': 2.0,
+  'hours': 40.0}]
 EVAL_NCHLT = True
 DATASET_TAG = "ladder-40"
 
@@ -47,7 +41,7 @@ DATASET_REV = "9e95988ca3349524dfdf6c16a5b94a085001f591"
 LANG = "tsn"
 PLACEHOLDER_LANG = "swahili"
 WORK = "/kaggle/working"
-HF_TOKEN = os.environ.get("HF_TOKEN", "")
+HF_TOKEN = ""
 NCHLT = "danielshaps/nchlt_speech_tsn"
 NCHLT_REV = "3d186f09f2e7c3fc433ab5deb2e9e20412830074"
 N_DEV = 300
@@ -57,6 +51,7 @@ TRAIN_BUFFER = 100
 N_FIRST = 3000
 FIRST_FP = "2aa0f746cefd3a89"
 MAX_STEPS = 1000
+SCHEDULE = "linear"
 EVAL_EVERY = 250
 EVAL_CLIPS = 100
 
@@ -368,6 +363,7 @@ def fine_tune(run, processor, train_items, eval_items, tag):
         learning_rate=run["lr"],
         warmup_steps=max(1, MAX_STEPS // 10),
         max_steps=MAX_STEPS,
+        lr_scheduler_type=SCHEDULE,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         fp16=True,

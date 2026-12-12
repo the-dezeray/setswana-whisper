@@ -1,4 +1,4 @@
-﻿
+
 # Kaggle tsn release 40
 # Setswana Whisper data ladder: fixed optimizer steps, nested ANV subsets.
 #
@@ -17,18 +17,14 @@ import os, sys, json, time, io, re, unicodedata, subprocess, hashlib, random, gc
 import numpy as np
 from math import gcd
 
-RUNGS = [
- {
-  "tag": "rel40",
-  "model_id": "openai/whisper-small",
-  "lr": 3e-05,
-  "batch": 8,
-  "accum": 2,
-  "optim": "adamw_torch",
-  "max_hours": 8.0,
-  "hours": 40.0
- }
-]
+RUNGS = [{'tag': 'rel40',
+  'model_id': 'openai/whisper-small',
+  'lr': 3e-05,
+  'batch': 8,
+  'accum': 2,
+  'optim': 'adamw_torch',
+  'max_hours': 8.0,
+  'hours': 40.0}]
 EVAL_NCHLT = True
 DATASET_TAG = "release-40"
 
@@ -500,4 +496,3 @@ def main():
 
 
 main()
-

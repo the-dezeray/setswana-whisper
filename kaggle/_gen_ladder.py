@@ -1,4 +1,4 @@
-﻿# Local generator for the Setswana data-ladder + teacher-audit Kaggle kernels.
+# Local generator for the Setswana data-ladder + teacher-audit Kaggle kernels.
 # Writes:
 #   kaggle/08-ladder-7-20   rungs 7.64 h and 20 h
 #   kaggle/09-ladder-40     rung 40 h + whisper-base probe at 40 h
@@ -6,6 +6,7 @@
 # Usage: python kaggle/_gen_ladder.py
 import json
 import os
+import pprint
 import py_compile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -830,7 +831,8 @@ def main():
                    .replace("__TAG__", k["tag"]))
         else:
             src = (TPL
-                   .replace("__RUNGS__", json.dumps(k["runs"], indent=1))
+                   .replace("__RUNGS__", pprint.pformat(k["runs"], indent=1,
+                                                        width=88, sort_dicts=False))
                    .replace("__EVAL_NCHLT__", "True" if k["eval_nchlt"] else "False")
                    .replace("__STEPS__", str(k.get("steps", 1000)))
                    .replace("__SCHEDULE__", k.get("schedule", "linear"))
@@ -840,6 +842,15 @@ def main():
         with open(p, "w", encoding="utf-8") as f:
             f.write(src)
         py_compile.compile(p, doraise=True, cfile=os.path.join(d, "__pycache__", "script.pyc"))
+        # json.dumps emits true/false/null, which are valid Python names but undefined.
+        # Fail here instead of on Kaggle after a two-hour queue wait.
+        import ast
+        tree = ast.parse(src)
+        bad_names = {"true", "false", "null", "True_"}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name) and node.id in bad_names:
+                raise SystemExit(
+                    f"{p}:{node.lineno}: JSON literal leak {node.id!r} in Python source")
         meta = {
             "id": k["id"], "title": k["title"], "code_file": "script.py",
             "language": "python", "kernel_type": "script", "is_private": True,
@@ -854,4 +865,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

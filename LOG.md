@@ -1,4 +1,4 @@
-﻿# Experiment log: Setswana Whisper
+# Experiment log: Setswana Whisper
 
 ## How I accessed things
 
