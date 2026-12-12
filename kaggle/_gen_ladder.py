@@ -1,4 +1,4 @@
-# Local generator for the Setswana data-ladder + teacher-audit Kaggle kernels.
+﻿# Local generator for the Setswana data-ladder + teacher-audit Kaggle kernels.
 # Writes:
 #   kaggle/08-ladder-7-20   rungs 7.64 h and 20 h
 #   kaggle/09-ladder-40     rung 40 h + whisper-base probe at 40 h
@@ -38,7 +38,7 @@ DATASET_REV = "9e95988ca3349524dfdf6c16a5b94a085001f591"
 LANG = "tsn"
 PLACEHOLDER_LANG = "swahili"
 WORK = "/kaggle/working"
-HF_TOKEN = os.environ.get("HF_TOKEN", "")
+HF_TOKEN = ""
 NCHLT = "danielshaps/nchlt_speech_tsn"
 NCHLT_REV = "3d186f09f2e7c3fc433ab5deb2e9e20412830074"
 N_DEV = 300
@@ -47,7 +47,8 @@ DEV_FP = "1be8cd6ef00869d6"
 TRAIN_BUFFER = 100
 N_FIRST = 3000
 FIRST_FP = "2aa0f746cefd3a89"
-MAX_STEPS = 1000
+MAX_STEPS = __STEPS__
+SCHEDULE = "__SCHEDULE__"
 EVAL_EVERY = 250
 EVAL_CLIPS = 100
 
@@ -359,6 +360,7 @@ def fine_tune(run, processor, train_items, eval_items, tag):
         learning_rate=run["lr"],
         warmup_steps=max(1, MAX_STEPS // 10),
         max_steps=MAX_STEPS,
+        lr_scheduler_type=SCHEDULE,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         fp16=True,
@@ -516,7 +518,7 @@ DATASET_REV = "9e95988ca3349524dfdf6c16a5b94a085001f591"
 LANG = "tsn"
 PLACEHOLDER_LANG = "swahili"
 WORK = "/kaggle/working"
-HF_TOKEN = os.environ.get("HF_TOKEN", "")
+HF_TOKEN = ""
 NCHLT = "danielshaps/nchlt_speech_tsn"
 NCHLT_REV = "3d186f09f2e7c3fc433ab5deb2e9e20412830074"
 TEACHER = "dsfsi-anv/whisper-large-v3-turbo-anv-tsn"
@@ -797,6 +799,23 @@ KERNELS = [
         "runs": [],
         "eval_nchlt": True,
         "teacher": True,
+        "steps": 1000,
+        "schedule": "linear",
+    },
+    {
+        "dir": "11-release-40",
+        "id": "desireechingwaru/tsn-release-40",
+        "title": "tsn release 40",
+        "tag": "release-40",
+        "runs": [
+            {"tag": "rel40", "model_id": "openai/whisper-small", "lr": 3e-5,
+             "batch": 8, "accum": 2, "optim": "adamw_torch", "max_hours": 8.0,
+             "hours": 40.0},
+        ],
+        "eval_nchlt": True,
+        "teacher": False,
+        "steps": 2000,
+        "schedule": "cosine",
     },
 ]
 
@@ -813,6 +832,8 @@ def main():
             src = (TPL
                    .replace("__RUNGS__", json.dumps(k["runs"], indent=1))
                    .replace("__EVAL_NCHLT__", "True" if k["eval_nchlt"] else "False")
+                   .replace("__STEPS__", str(k.get("steps", 1000)))
+                   .replace("__SCHEDULE__", k.get("schedule", "linear"))
                    .replace("__TITLE__", k["title"])
                    .replace("__TAG__", k["tag"]))
         p = os.path.join(d, "script.py")
@@ -833,3 +854,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
