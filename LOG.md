@@ -1,4 +1,4 @@
-# Experiment log: Setswana Whisper
+﻿# Experiment log: Setswana Whisper
 
 ## How I accessed things
 
@@ -73,7 +73,7 @@ Automation replaces the Colab MCP: `kaggle kernels push` / `status` / `output`.
 
 - CLI: `uv tool install --with six kaggle` -> Kaggle CLI 2.2.5 (`six` needed, the default install is broken).
 - Kaggle user `desireechingwaru`, HF user `NomorePoker`.
-- `kaggle/01-cache/`: builds the int16 audio cache. First attempt failed: gated dataset needs auth, and **script kernels cannot reach the Kaggle secrets service** — the HF token is embedded in the script instead.
+- `kaggle/01-cache/`: builds the int16 audio cache. First attempt failed: gated dataset needs auth, and **script kernels cannot reach the Kaggle secrets service** â€” the HF token is embedded in the script instead.
 - Cache v2 result: **train 3000 clips / 7.64 h / 29 speakers**, dev 300 clips / 0.61 h / **3 speakers**, 0 skipped, build time 950 s.
 - `kernel_sources` with a *script* kernel mounts an empty dir (`/kaggle/input/notebooks/<user>` empty), so the cache is shipped as a private Kaggle Dataset `desireechingwaru/tsn-cache` instead; kernels read `/kaggle/input/tsn-cache`.
 - `kaggle kernels output` needs `--file-pattern "\.json$"` to skip the 880 MB audio; full-output pulls exceed 5 min.
@@ -130,7 +130,7 @@ data and dev clips. Two script kernels, both pushed and running in parallel (2 G
 | `tsn-sweep-small-medium` | small, medium | 1,000 steps, eff. batch 16; small AdamW, medium Adafactor 4x4 (T4 memory) |
 
 - Data: in-run ANV cache, 3,000 clips / 7.64 h / 29 speakers, `buffer 100`.
-- Dev: 300 clips / 0.68 h / 8 speakers, `buffer 500` — exactly the `02-eval2` config, so the
+- Dev: 300 clips / 0.68 h / 8 speakers, `buffer 500` â€” exactly the `02-eval2` config, so the
   10.55 / 4.50 turbo-tsn teacher is directly comparable. SHA-256 of the dev transcript list is
   printed in every kernel as a fingerprint; the sweep is invalid if the two disagree.
 - Each kernel runs zero-shot first (greedy, auto language and forced `swahili`) on the full dev,
@@ -150,18 +150,18 @@ Both kernels completed. Dev fingerprints match across kernels (`train 2aa0f746ce
 
 | Model | Params | Steps | Train min | Greedy WER | CER | 95% CI | Beam 5 | Zero-shot auto / swahili |
 |---|---|---|---|---|---|---|---|---|
-| tiny | 37.8 M | 1,000 | 22.8 | 24.44 | 10.47 | 21.2–27.4 | 25.09 | 147.5 / 128.6 |
-| base | 72.6 M | 1,000 | 48.1 | 22.33 | 10.14 | 19.6–25.1 | 23.63 | 127.0 / 124.9 |
-| small | 241.7 M | 872 * | 150.0 | 20.03 | 8.12 | 17.5–22.3 | 20.68 | 144.9 / 124.3 |
-| medium | 763.9 M | 654 * | 360.4 | **17.71** | **6.92** | 15.4–20.1 | 19.14 | 140.4 / 119.3 |
-| turbo-tsn | 809 M | — | — | **10.55** | **4.50** | — | 12.01 | — |
+| tiny | 37.8 M | 1,000 | 22.8 | 24.44 | 10.47 | 21.2â€“27.4 | 25.09 | 147.5 / 128.6 |
+| base | 72.6 M | 1,000 | 48.1 | 22.33 | 10.14 | 19.6â€“25.1 | 23.63 | 127.0 / 124.9 |
+| small | 241.7 M | 872 * | 150.0 | 20.03 | 8.12 | 17.5â€“22.3 | 20.68 | 144.9 / 124.3 |
+| medium | 763.9 M | 654 * | 360.4 | **17.71** | **6.92** | 15.4â€“20.1 | 19.14 | 140.4 / 119.3 |
+| turbo-tsn | 809 M | â€” | â€” | **10.55** | **4.50** | â€” | 12.01 | â€” |
 
 `*` stopped by the time caps (small 2.5 h, medium 6.0 h). Small was still improving at its last eval
-(22.2 at step 750); medium improved 24.0 → 19.5 between steps 250 and 500.
+(22.2 at step 750); medium improved 24.0 â†’ 19.5 between steps 250 and 500.
 
-- Beam search lost 0.7–1.9 WER at every size on 300 clips — the earlier small gain was a 100-clip artefact.
-- Zero-shot is 119–148 WER: stock Whisper has no Setswana; fine-tuning is mandatory.
-- The curve is shallow: 38 M → 764 M buys 6.7 WER, and medium is still 7.2 behind the free teacher.
+- Beam search lost 0.7â€“1.9 WER at every size on 300 clips â€” the earlier small gain was a 100-clip artefact.
+- Zero-shot is 119â€“148 WER: stock Whisper has no Setswana; fine-tuning is mandatory.
+- The curve is shallow: 38 M â†’ 764 M buys 6.7 WER, and medium is still 7.2 behind the free teacher.
   At 7.6 h the bottleneck is data, not capacity.
 - whisper-small improves from 27.7 (1,000 clips / 100-clip dev / 250 steps) to 20.0
   (3,000 clips / 300-clip dev / 872 steps).
@@ -172,7 +172,7 @@ Both kernels completed. Dev fingerprints match across kernels (`train 2aa0f746ce
 - Quota after the sweep: 23.58 h used, 6.42 h left (refresh 12 Dec).
 - Report page 7 updated: projections replaced with these measurements; PDF regenerated 10 Dec.
 
-## Pre-flight for the data ladder (12 Dec 2026) — CPU only
+## Pre-flight for the data ladder (12 Dec 2026) â€” CPU only
 
 Everything below was measured locally from the ANV metadata CSVs
 (`dev|train|dev_test/tsn/meta.csv` + `transcripts.csv`, downloaded from the gated repo)
@@ -182,14 +182,14 @@ and the NCHLT test parquet. Scripts: `preflight/anv_splits.py`, `preflight/ladde
 **1. Corrected corpus size.** The "215 h / 9.17 s per clip" figure in `conversation-1.md` was wrong:
 it extrapolated from the 3,000-clip cache, which is biased toward short scripted clips. Actual `tsn`:
 
-| split | clips | speakers | raw hours | filter-eligible (1.5–20 s + rate) |
+| split | clips | speakers | raw hours | filter-eligible (1.5â€“20 s + rate) |
 |---|---|---|---|---|
 | train | 84,390 | 413 | 425.80 | 55,673 clips / 146.26 h |
 | dev | 4,949 | 24 | 24.95 | 3,316 clips / 7.76 h |
 | dev_test | 5,269 | 25 | 25.78 | 3,587 clips / 9.00 h |
 
-The recipe's 1.5–20 s filter is what limits training data, not the corpus. 146 h is the real ceiling
-for this recipe. Raw p90 durations are 40–45 s, so long-form audio is most of the hours and is
+The recipe's 1.5â€“20 s filter is what limits training data, not the corpus. 146 h is the real ceiling
+for this recipe. Raw p90 durations are 40â€“45 s, so long-form audio is most of the hours and is
 currently unused.
 
 **2. Speaker-disjointness: PASS.** Pairwise speaker overlap is **0** for train/dev, train/dev_test and
@@ -203,22 +203,24 @@ Note the `desireechingwaru/tsn-cache` Kaggle dataset's `dev.json` is a **differe
 and must not be used for the anchor; the sweep's own manifests are the authority.
 
 **4. The stream is speaker-clustered, and rung composition drifts.** The sweep's dev has 8 speakers
-and the 3,000-clip train cache has 29 (log: 6→11→14→19→24→29 per 500 clips). Replaying the order
+and the 3,000-clip train cache has 29 (log: 6â†’11â†’14â†’19â†’24â†’29 per 500 clips). Replaying the order
 offline gives the composition of each rung, which is a confound to report rather than hide:
 
 | rung | clips | speakers | scripted share |
 |---|---|---|---|
 | 7.6 h (3,000) | 3,000 | 29 (measured) | ~96% |
-| 20 h | ~7,000 | ~70–90 | ~86% |
-| 40 h | ~13,000 | ~150–195 | ~59% |
+| 20 h | ~7,000 | ~70â€“90 | ~86% |
+| 40 h | ~13,000 | ~150â€“195 | ~59% |
 
 So higher rungs add speakers and unscripted audio at the same time as hours. If WER improves anyway,
 the conclusion is safe; if it is flat, the confound is the first explanation to check.
 
 **5. NCHLT test is the official suite: PASS.** `danielshaps/nchlt_speech_tsn` test = 2,889 clips,
-**8 speakers (IDs 500–507, 4F/4M)**, 2.76 h, max 14.64 s, CC BY 3.0, zero empty transcripts.
-That is the held-out-set design of the NCHLT corpus, and the parquet is the original 2014 release
-(Barnard et al.). `train` = 55,515 clips / 210 speakers / ~56 h, not used in this phase.
+**8 speakers (IDs 500â€“507, 4F/4M)**, 2.76 h, max 14.64 s, CC BY 3.0, zero empty transcripts.
+Train = 55,515 clips from **202 speakers (IDs 001â€“202)**; train âˆ© test = **0 speakers**, and
+202 + 8 = 210, the corpus's documented speaker count. That is the held-out-set design of the NCHLT
+corpus, and the parquet is the original 2014 release (Barnard et al.). Verified with DuckDB over
+HTTP (`preflight/nchlt_train_speakers.py`), no full download needed. `train` is not used this phase.
 
 **6. Quota.** 0.00 h used, **30.00 h available**, refresh 2026-12-19.
 
@@ -230,7 +232,7 @@ That is the held-out-set design of the NCHLT corpus, and the parquet is the orig
 | `desireechingwaru/tsn-ladder-7-20` | small @ 7.64 h then 20 h, 1,000 steps each | ~7 |
 | `desireechingwaru/tsn-ladder-40` | small @ 40 h + base @ 40 h, 1,000 steps | ~5.5 |
 
-Design: one deterministic stream (seed 42, buffer 100), rungs are strict prefixes, 1,000 steps ×
+Design: one deterministic stream (seed 42, buffer 100), rungs are strict prefixes, 1,000 steps Ã—
 effective batch 16 for every rung, greedy decode, anchor (300 clips) + NCHLT test (2,889) for every
 model. Both the dataset revision and the NCHLT revision are pinned:
 ANV `9e95988ca3349524dfdf6c16a5b94a085001f591`, NCHLT `3d186f09f2e7c3fc433ab5deb2e9e20412830074`.
@@ -238,6 +240,7 @@ The 3,000-clip prefix is gated on the train fingerprint and the anchor on the de
 drifted dataset aborts the kernel instead of producing an incomparable number.
 Per-utterance hypotheses are written to `utt_*.json` for speaker-clustered bootstrap and error analysis.
 
-Generator: `kaggle/_gen_ladder.py`. Watcher: `logs/watch_ladder.ps1` → `logs/ladder_summary.txt`.
+Generator: `kaggle/_gen_ladder.py`. Watcher: `logs/watch_ladder.ps1` â†’ `logs/ladder_summary.txt`.
+
 
 
