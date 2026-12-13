@@ -21,4 +21,17 @@ _teacher source: logs\ladder\teacher\teacher_results.json_
 | 506 | 405 | 21.40 | 10.11 |
 | 507 | 402 | 21.10 | 6.87 |
 
-_No ladder results yet._
+## Data ladder (whisper-small, 1,000 steps, effective batch 16)
+
+| rung | clips | hours | speakers | scripted | epochs | anchor WER | CER | anchor 95% CI | NCHLT WER | NCHLT 95% CI |
+|---|---|---|---|---|---|---|---|---|---|---|
+| h7 | 3000 | 7.64 | 29 | 79.0% | 5.33 | 18.86 | 7.33 | 9.74-27.02 | 32.74 | 31.26-34.89 |
+| h20 | 7715 | 20.00 | 76 | 76.3% | 2.07 | 14.79 | 7.86 | 7.14-21.07 | 33.35 | 29.61-38.75 |
+
+## Paired rung deltas (same clips, same order)
+
+| comparison | test | delta WER (A - B) | 95% CI | reading |
+|---|---|---|---|---|
+| h7 vs h20 | anchor | +4.07 | +2.46 to +5.61 | clear |
+| h7 vs h20 | nchlt | -0.61 | -4.27 to +2.80 | not distinguishable |
+

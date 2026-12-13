@@ -26,6 +26,23 @@ Greedy decoding. 95% CI is a 1,000-sample bootstrap over utterances.
 - The size curve is shallow: 38 M → 764 M buys 6.7 WER while the teacher is still 7.2 ahead. At
   7.6 h the bottleneck is data, not capacity.
 
+## Data ladder (whisper-small, fixed 1,000 steps, effective batch 16)
+
+Same anchor and the same 2,889 official NCHLT test clips for every row. Greedy decode.
+
+| Unique hours | Clips | Speakers | Epochs | ANV anchor WER | NCHLT WER |
+|---|---|---|---|---|---|
+| 7.64 h | 3,000 | 29 | 5.33 | 18.86 | 32.74 |
+| 20 h | 7,715 | 76 | 2.07 | **14.79** | 33.35 |
+| 40 h | — | — | — | running | running |
+| teacher (frozen, not trained) | — | — | — | **10.55** | **24.30** |
+
+- In-domain, more data still helps: 7.64 → 20 h is **+4.07 WER**, paired 95% CI +2.46 to +5.61.
+- Out-of-domain it does not: NCHLT moves −0.61 (CI −4.27 to +2.80), i.e. not distinguishable.
+  The external gap is a domain gap, not a volume gap.
+- The frozen teacher loses **13.75 WER** on NCHLT (10.55 → 24.30), so it is not a clean distillation
+  source outside ANV either.
+
 ## Data
 
 | Corpus | Access | Size | Use |

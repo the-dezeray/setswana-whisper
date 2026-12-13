@@ -335,3 +335,39 @@ earlier number.
 - Cost: 0.39 GPU h. Quota after: 0.72 h used.
 
 Analysis: `report/ladder_analysis.py` → `logs/ladder_tables.md` (per-speaker table included).
+
+## Result: data ladder 7.64 h -> 20 h (13 Dec 2026, 01:10-07:30)
+
+Both rungs: whisper-small, 1,000 steps, effective batch 16, LR 3e-5, greedy decode. Same anchor and
+the same 2,889 NCHLT clips for both. Total wall 6.33 h. NCHLT decoded 2,889/2,889 with 0 failures.
+
+| rung | clips | hours | speakers | scripted | epochs | anchor WER | CER | NCHLT WER | CER |
+|---|---|---|---|---|---|---|---|---|---|
+| 7.64 h | 3,000 | 7.64 | 29 | 79.0% | 5.33 | **18.86** | 7.33 | 32.74 | 11.35 |
+| 20 h | 7,715 | 20.00 | 76 | 76.3% | 2.07 | **14.79** | 7.86 | 33.35 | 15.53 |
+
+Paired bootstrap on identical clips (2,000 resamples; NCHLT clustered by speaker):
+
+| comparison | test | delta WER (7.64 h - 20 h) | 95% CI | reading |
+|---|---|---|---|---|
+| 7.64 vs 20 h | ANV anchor | **+4.07** | +2.46 to +5.61 | clear in-domain gain |
+| 7.64 vs 20 h | NCHLT | -0.61 | -4.27 to +2.80 | **no out-of-domain gain** |
+
+### What this says
+
+1. **In-domain, data is still the lever.** 2.6x the hours buys 4.07 WER, and the paired interval
+   excludes zero. The curve has not flattened at 20 h.
+2. **Out-of-domain, data is not the lever.** NCHLT is flat at ~33 WER. Adding ANV speakers changes
+   nothing there, so the OOD gap is a domain gap, not a volume gap.
+3. **The student is ~9 WER behind the teacher on NCHLT** (33.35 vs 24.30). By the decision rule that
+   is a "distill" signal, but the teacher itself loses 13.75 WER out of domain, so its logits carry
+   ANV-specific behaviour. A CE vs CE+KD ablation is justified; a large OOD gain is not expected.
+4. **NCHLT CER got worse while WER stayed flat** (11.35 -> 15.53). The 20 h model is making different,
+   more numerous small errors on this corpus rather than fewer word-level ones. Worth a look in the
+   error analysis; it also argues against reading the flat WER as "no change at all".
+5. **The rung-1 number improves on the sweep.** Same 3,000 clips and same fingerprint, but a full
+   1,000 steps instead of the sweep's capped 872: 18.86 vs 20.03. The wall-clock cap cost ~1.2 WER.
+
+Composition drift was milder than predicted from corpus order: 79.0% scripted at 7.64 h vs 76.3% at
+20 h, not the 96% -> 86% I estimated offline. The CSV order is not the stream order; only the
+kernel-measured numbers count.
