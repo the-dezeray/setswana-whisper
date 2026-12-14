@@ -419,3 +419,50 @@ Paired bootstrap (2,000 resamples; NCHLT clustered by speaker):
 The best ANV-only student is small at 40 h: 14.94 in-domain, 30.16 external. Two levers remain:
 more steps at 40 h (fix the 1.04-epoch under-training) and NCHLT **train** (55,515 clips / 202
 speakers), which is legitimate to train on as long as scoring stays on the official NCHLT test split.
+
+## Result: base capacity probe at 2 and 4 epochs (14 Dec 2026, ~18:00)
+
+`tsn-base-epochs` completed. Same anchor (`1be8cd6ef00869d6`) and the same 2,889 NCHLT test clips;
+whisper-base on the 40 h rung, linear schedule, LR 5e-5, effective batch 16, greedy decode.
+
+| rung | model | steps | epochs | train min | anchor WER | CER | NCHLT WER | CER |
+|---|---|---|---|---|---|---|---|---|
+| 40 h base | whisper-base | 1,000 | 1.04 | 49.4 | 18.11 | 9.73 | 56.16 | 34.36 |
+| 40 h base 2 ep | whisper-base | 2,000 | 2.07 | 101.1 | 13.43 | 7.12 | 47.34 | 28.37 |
+| 40 h base 4 ep | whisper-base | 4,000 | 4.15 | 202.0 | **12.62** | **5.87** | **34.25** | **16.51** |
+| 40 h | whisper-small | 1,000 | 1.04 | 175.5 | 14.94 | 9.86 | **30.16** | 14.90 |
+
+Kernel wall 6.31 h including the ANV/NCHLT builds. Anchor fingerprint matches every earlier run
+(`1be8cd6ef00869d6`), and per-utterance hypotheses are in `logs/ladder/base-epochs/`.
+
+Paired bootstrap (2,000 resamples; NCHLT clustered by speaker):
+
+| comparison | test | delta WER (A - B) | 95% CI | reading |
+|---|---|---|---|---|
+| base 1,000 vs 2,000 steps | anchor | +4.68 | +0.91 to +11.30 | **clear** |
+| base 1,000 vs 2,000 steps | NCHLT | +8.81 | +0.45 to +17.46 | **clear** |
+| base 1,000 vs 4,000 steps | anchor | +5.49 | +1.70 to +12.13 | **clear** |
+| base 1,000 vs 4,000 steps | NCHLT | +21.90 | +15.77 to +27.93 | **clear** |
+| base 2,000 vs 4,000 steps | anchor | +0.81 | -0.04 to +1.64 | not distinguishable |
+| base 2,000 vs 4,000 steps | NCHLT | +13.09 | +4.60 to +20.83 | **clear** |
+| small 40 h vs base 4 ep | anchor | +2.32 | -0.84 to +6.86 | not distinguishable |
+| small 40 h vs base 4 ep | NCHLT | -4.10 | -10.99 to +2.50 | not distinguishable |
+
+### What this says
+
+1. **The 1,000-step base probe was under-trained, not capacity-limited.** At 1,000 steps base got
+   only 1.04 epochs. Doubling to 2,000 steps buys 4.68 WER on the anchor and 8.81 on NCHLT (both CIs
+   exclude zero); 4,000 steps reaches 12.62 / 34.25. The 2,000 → 4,000 step NCHLT gain is still
+   clear (+13.09), while the anchor has plateaued (+0.81, CI crosses zero).
+2. **At comparable wall-clock the base-vs-small capacity gap mostly disappears.** Base 4,000 steps
+   costs 202 min of training vs small's 175.5 min for 1,000 steps. Base is then **2.32 WER better
+   on the anchor** (12.62 vs 14.94) and only **4.10 WER worse on NCHLT** (34.25 vs 30.16); neither
+   paired difference is distinguishable under the speaker-clustered bootstrap. The earlier "26 WER
+   behind on NCHLT" reading was a step-budget confound.
+3. **Small keeps the best external point estimate; base now leads in-domain.** Best ANV-only numbers:
+   base 40 h @ 4 epochs = **12.62** anchor, small 40 h @ 1,000 steps = **30.16** NCHLT.
+4. **Teacher lead on NCHLT is now ~10 WER for base** (24.30 vs 34.25), down from ~32 at 1,000 steps.
+   The KD signal is shrinking with training budget, as it did with data.
+
+Next: `tsn-medium-20` (medium on the 20 h rung, 900 steps) was still running when this entry was
+written; its result will be appended when collected.

@@ -27,7 +27,9 @@ OUT_MD = BASE / "logs" / "ladder_tables.md"
 FIG = BASE / "report" / "figures" / "ladder_curve.png"
 
 RUNGS = [("h7", "7.64 h"), ("h20", "20 h"), ("h40", "40 h"),
-         ("h40-base", "40 h base"), ("rel40", "release 40 h")]
+         ("h40-base", "40 h base"), ("rel40", "release 40 h"),
+         ("b40-e2", "40 h base 2 ep"), ("b40-e4", "40 h base 4 ep"),
+         ("m20", "20 h medium")]
 
 
 def load_json(p):
@@ -131,7 +133,7 @@ def main():
         print(f"wrote {OUT_MD} (teacher only)")
         return
 
-    add("## Data ladder (whisper-small, 1,000 steps, effective batch 16)\n")
+    add("## Data ladder and epoch probes (greedy decode; anchor 300 clips, NCHLT 2,889 clips)\n")
     add("| rung | model | clips | hours | speakers | scripted | epochs | anchor WER | CER | anchor 95% CI | NCHLT WER | NCHLT 95% CI |")
     add("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for tag, label in RUNGS:
@@ -156,7 +158,9 @@ def main():
     add("| A vs B | test | delta WER (A - B) | 95% CI | reading |")
     add("|---|---|---|---|---|")
     for a_tag, b_tag in [("h7", "h20"), ("h20", "h40"), ("h7", "h40"),
-                         ("h40", "h40-base")]:
+                         ("h40", "h40-base"), ("h40", "b40-e2"), ("h40", "b40-e4"),
+                         ("h40-base", "b40-e2"), ("h40-base", "b40-e4"),
+                         ("b40-e2", "b40-e4")]:
         if a_tag not in runs or b_tag not in runs:
             continue
         for key, label, clustered in [("anchor_placeholder", "anchor", False),
@@ -183,7 +187,9 @@ def main():
 
     pts = []
     for tag, label in RUNGS:
-        if tag in runs and "base" not in tag:
+        # fixed-compute ladder rungs only: epoch probes and the 4,000-step
+        # base run are separate comparisons, not points on the hours curve.
+        if tag in runs and tag in ("h7", "h20", "h40", "rel40"):
             v = runs[tag][0]
             pts.append((v["hours"], v["anchor_placeholder"]["wer"], label))
     if len(pts) < 2:

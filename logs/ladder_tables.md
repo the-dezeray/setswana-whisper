@@ -21,7 +21,7 @@ _teacher source: `logs\ladder\teacher\teacher_results.json`_
 | 506 | 405 | 21.40 | 10.11 |
 | 507 | 402 | 21.10 | 6.87 |
 
-## Data ladder (whisper-small, 1,000 steps, effective batch 16)
+## Data ladder and epoch probes (greedy decode; anchor 300 clips, NCHLT 2,889 clips)
 
 | rung | model | clips | hours | speakers | scripted | epochs | anchor WER | CER | anchor 95% CI | NCHLT WER | NCHLT 95% CI |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -29,6 +29,8 @@ _teacher source: `logs\ladder\teacher\teacher_results.json`_
 | 20 h | whisper-small | 7715 | 20.00 | 76 | 76.3% | 2.07 | 14.79 | 7.86 | 7.14-21.07 | 33.35 | 29.61-38.75 |
 | 40 h | whisper-small | 15434 | 40.00 | 149 | 77.5% | 1.04 | 14.94 | 9.86 | 6.76-21.34 | 30.16 | 25.28-36.01 |
 | 40 h base | whisper-base | 15434 | 40.00 | 149 | 77.5% | 1.04 | 18.11 | 9.73 | 9.74-25.42 | 56.16 | 47.57-65.29 |
+| 40 h base 2 ep | whisper-base | 15434 | 40.00 | 149 | 77.5% | 2.07 | 13.43 | 7.12 | 6.22-20.88 | 47.34 | 40.11-55.43 |
+| 40 h base 4 ep | whisper-base | 15434 | 40.00 | 149 | 77.5% | 4.15 | 12.62 | 5.87 | 5.22-19.64 | 34.25 | 30.12-39.48 |
 
 ## Paired rung deltas (same clips, same order, 2,000 resamples)
 
@@ -42,4 +44,14 @@ _teacher source: `logs\ladder\teacher\teacher_results.json`_
 | h7 vs h40 | nchlt | +2.58 | -2.11 to +6.86 | not distinguishable |
 | h40 vs h40-base | anchor | -3.18 | -10.94 to +3.18 | not distinguishable |
 | h40 vs h40-base | nchlt | -26.00 | -34.83 to -16.26 | clear |
+| h40 vs b40-e2 | anchor | +1.50 | -1.59 to +6.08 | not distinguishable |
+| h40 vs b40-e2 | nchlt | -17.19 | -25.60 to -7.79 | clear |
+| h40 vs b40-e4 | anchor | +2.32 | -0.84 to +6.86 | not distinguishable |
+| h40 vs b40-e4 | nchlt | -4.10 | -10.99 to +2.50 | not distinguishable |
+| h40-base vs b40-e2 | anchor | +4.68 | +0.91 to +11.30 | clear |
+| h40-base vs b40-e2 | nchlt | +8.81 | +0.45 to +17.46 | clear |
+| h40-base vs b40-e4 | anchor | +5.49 | +1.70 to +12.13 | clear |
+| h40-base vs b40-e4 | nchlt | +21.90 | +15.77 to +27.93 | clear |
+| b40-e2 vs b40-e4 | anchor | +0.81 | -0.04 to +1.64 | not distinguishable |
+| b40-e2 vs b40-e4 | nchlt | +13.09 | +4.60 to +20.83 | clear |
 

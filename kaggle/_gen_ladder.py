@@ -39,7 +39,7 @@ DATASET_REV = "9e95988ca3349524dfdf6c16a5b94a085001f591"
 LANG = "tsn"
 PLACEHOLDER_LANG = "swahili"
 WORK = "/kaggle/working"
-HF_TOKEN = ""
+HF_TOKEN = os.environ.get("HF_TOKEN", "")
 NCHLT = "danielshaps/nchlt_speech_tsn"
 NCHLT_REV = "3d186f09f2e7c3fc433ab5deb2e9e20412830074"
 N_DEV = 300
@@ -322,8 +322,11 @@ class TimeLimit(TrainerCallback):
 
 def fine_tune(run, processor, train_items, eval_items, tag):
     fe, tok = processor.feature_extractor, processor.tokenizer
+    steps = int(run.get("steps", MAX_STEPS))
+    sched = run.get("schedule", SCHEDULE)
     print(f"=== {tag}: {run['model_id']} lr={run['lr']} batch={run['batch']}x{run['accum']} "
-          f"optim={run['optim']} steps={MAX_STEPS} train_n={len(train_items)} ===", flush=True)
+          f"optim={run['optim']} steps={steps} sched={sched} train_n={len(train_items)} ===",
+          flush=True)
 
     model = WhisperForConditionalGeneration.from_pretrained(
         run["model_id"], torch_dtype=torch.float32)
@@ -372,16 +375,16 @@ def fine_tune(run, processor, train_items, eval_items, tag):
         per_device_train_batch_size=run["batch"],
         gradient_accumulation_steps=run["accum"],
         learning_rate=run["lr"],
-        warmup_steps=max(1, MAX_STEPS // 10),
-        max_steps=MAX_STEPS,
-        lr_scheduler_type=SCHEDULE,
+        warmup_steps=max(1, steps // 10),
+        max_steps=steps,
+        lr_scheduler_type=sched,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         fp16=True,
         optim=run["optim"],
         eval_strategy="steps",
         eval_steps=EVAL_EVERY,
-        save_steps=MAX_STEPS,
+        save_steps=steps,
         save_total_limit=1,
         per_device_eval_batch_size=8,
         predict_with_generate=True,
@@ -484,7 +487,7 @@ def main():
 
         ev = {"clips": n, "hours": round(hours, 2), "speakers": speakers,
               "scripted_pct": scripted,
-              "epochs": round(MAX_STEPS * run["batch"] * run["accum"] / n, 2)}
+              "epochs": round(int(run.get("steps", MAX_STEPS)) * run["batch"] * run["accum"] / n, 2)}
         ev["anchor_placeholder"] = generate_eval(
             model, anchor_items, fe, tok, beams=1, language=PLACEHOLDER_LANG,
             show=2, tag=f"{tag} anchor greedy/placeholder")
@@ -532,7 +535,7 @@ DATASET_REV = "9e95988ca3349524dfdf6c16a5b94a085001f591"
 LANG = "tsn"
 PLACEHOLDER_LANG = "swahili"
 WORK = "/kaggle/working"
-HF_TOKEN = ""
+HF_TOKEN = os.environ.get("HF_TOKEN", "")
 NCHLT = "danielshaps/nchlt_speech_tsn"
 NCHLT_REV = "3d186f09f2e7c3fc433ab5deb2e9e20412830074"
 TEACHER = "dsfsi-anv/whisper-large-v3-turbo-anv-tsn"
@@ -843,6 +846,39 @@ KERNELS = [
         "teacher": False,
         "steps": 2000,
         "schedule": "cosine",
+    },
+    {
+        "dir": "12-base-epochs",
+        "id": "desireechingwaru/tsn-base-epochs",
+        "title": "tsn base epochs",
+        "tag": "base-epochs",
+        "runs": [
+            {"tag": "b40-e2", "model_id": "openai/whisper-base", "lr": 5e-5,
+             "batch": 8, "accum": 2, "optim": "adamw_torch", "max_hours": 2.6,
+             "hours": 40.0, "steps": 2000},
+            {"tag": "b40-e4", "model_id": "openai/whisper-base", "lr": 5e-5,
+             "batch": 8, "accum": 2, "optim": "adamw_torch", "max_hours": 4.6,
+             "hours": 40.0, "steps": 4000},
+        ],
+        "eval_nchlt": True,
+        "teacher": False,
+        "steps": 2000,
+        "schedule": "linear",
+    },
+    {
+        "dir": "13-medium-20",
+        "id": "desireechingwaru/tsn-medium-20",
+        "title": "tsn medium 20",
+        "tag": "medium-20",
+        "runs": [
+            {"tag": "m20", "model_id": "openai/whisper-medium", "lr": 2e-5,
+             "batch": 4, "accum": 4, "optim": "adafactor", "max_hours": 8.5,
+             "hours": 20.0, "steps": 900},
+        ],
+        "eval_nchlt": True,
+        "teacher": False,
+        "steps": 900,
+        "schedule": "linear",
     },
 ]
 
