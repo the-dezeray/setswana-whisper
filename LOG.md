@@ -371,3 +371,51 @@ Paired bootstrap on identical clips (2,000 resamples; NCHLT clustered by speaker
 Composition drift was milder than predicted from corpus order: 79.0% scripted at 7.64 h vs 76.3% at
 20 h, not the 96% -> 86% I estimated offline. The CSV order is not the stream order; only the
 kernel-measured numbers count.
+
+## Result: ladder 40 h + capacity probe (14 Dec 2026, ~03:20)
+
+Both rungs completed 1,000 steps. Same anchor and the same NCHLT test clips as every earlier model.
+
+| rung | model | clips | hours | speakers | scripted | epochs | anchor WER | CER | NCHLT WER | CER |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 7.64 h | small | 3,000 | 7.64 | 29 | 79.0% | 5.33 | 18.86 | 7.33 | 32.74 | 11.35 |
+| 20 h | small | 7,715 | 20.00 | 76 | 76.3% | 2.07 | **14.79** | 7.86 | 33.35 | 15.53 |
+| 40 h | small | 15,434 | 40.00 | 149 | 77.5% | 1.04 | 14.94 | 9.86 | **30.16** | 14.90 |
+| 40 h | base | 15,434 | 40.00 | 149 | 77.5% | 1.04 | 18.11 | 9.73 | 56.16 | 34.36 |
+
+Train time: small 175.5 min, base 49.4 min for 1,000 steps. Kernel wall ~5.3 h including both builds.
+
+Paired bootstrap (2,000 resamples; NCHLT clustered by speaker):
+
+| comparison | test | delta WER (A - B) | 95% CI | reading |
+|---|---|---|---|---|
+| 7.64 vs 20 h | anchor | +4.07 | +2.55 to +5.61 | clear |
+| 7.64 vs 20 h | NCHLT | -0.61 | -4.21 to +2.67 | not distinguishable |
+| 20 vs 40 h | anchor | -0.15 | -4.29 to +2.71 | not distinguishable |
+| 20 vs 40 h | NCHLT | **+3.19** | +0.40 to +5.13 | **clear** |
+| 7.64 vs 40 h | anchor | +3.93 | -0.71 to +7.30 | not distinguishable |
+| 7.64 vs 40 h | NCHLT | +2.58 | -2.11 to +6.86 | not distinguishable |
+| 40 h small vs base | anchor | **-3.18** | -10.94 to +3.18 | not distinguishable |
+| 40 h small vs base | NCHLT | **-26.00** | -34.83 to -16.26 | **clear** |
+
+### What this says
+
+1. **The in-domain curve knees at 20 h.** 14.79 -> 14.94 is flat. Caveat: 40 h at 1,000 steps is
+   only 1.04 epochs, so flatness here is partly under-training, not saturation. The 40 h model's
+   anchor CER is worse too (9.86 vs 7.86), which fits under-training.
+2. **The out-of-domain curve moves later than the in-domain one.** 7.64 -> 20 h does nothing on
+   NCHLT, but 20 -> 40 h is **-3.19 WER, CI excludes zero**. More diverse ANV speakers do help
+   externally, just with a threshold. This partially reverses the earlier "domain gap, not volume
+   gap" reading: volume helps OOD, but only past ~20 h.
+3. **Capacity is an out-of-domain problem, not an in-domain one.** Base at 40 h is only 3.18 WER
+   behind small in-domain (CI crosses zero) but **26 WER behind on NCHLT** (56.16 vs 30.16, CER
+   34.36). A small model can fit ANV; it cannot generalise from it. This is the strongest argument
+   for shipping small rather than a smaller/faster model.
+4. **The teacher is still 5.9 WER ahead on NCHLT** (24.30 vs 30.16). The gap narrowed from ~9 at
+   20 h to ~5.9 at 40 h without any distillation, so the KD headroom keeps shrinking with data.
+
+### Release implication
+
+The best ANV-only student is small at 40 h: 14.94 in-domain, 30.16 external. Two levers remain:
+more steps at 40 h (fix the 1.04-epoch under-training) and NCHLT **train** (55,515 clips / 202
+speakers), which is legitimate to train on as long as scoring stays on the official NCHLT test split.

@@ -1,0 +1,499 @@
+{
+  "dataset": "ladder-40",
+  "anchor_n": 300,
+  "anchor_hours": 0.68,
+  "anchor_speakers": 8,
+  "anchor_fingerprint": "1be8cd6ef00869d6",
+  "anchor_scripted_pct": 87.0,
+  "nchlt_n": 2889,
+  "ladder": {
+    "first_fp": "2aa0f746cefd3a89",
+    "first_hours": 7.64,
+    "40.0": 15434
+  },
+  "ladder_total_hours": 40.0,
+  "runs": {
+    "h40": {
+      "params_m": 241.7,
+      "model_id": "openai/whisper-small",
+      "lr": 3e-05,
+      "batch": 8,
+      "accum": 2,
+      "optim": "adamw_torch",
+      "steps": 1000,
+      "train_minutes": 175.5,
+      "history": [
+        {
+          "step": 25,
+          "loss": 2.8178
+        },
+        {
+          "step": 50,
+          "loss": 1.3169
+        },
+        {
+          "step": 75,
+          "loss": 0.859
+        },
+        {
+          "step": 100,
+          "loss": 0.6577
+        },
+        {
+          "step": 125,
+          "loss": 0.5478
+        },
+        {
+          "step": 150,
+          "loss": 0.4915
+        },
+        {
+          "step": 175,
+          "loss": 0.4223
+        },
+        {
+          "step": 200,
+          "loss": 0.381
+        },
+        {
+          "step": 225,
+          "loss": 0.3885
+        },
+        {
+          "step": 250,
+          "loss": 0.379
+        },
+        {
+          "step": 250,
+          "eval_loss": 0.36203891038894653,
+          "eval_wer": 19.51530612244898,
+          "eval_cer": 7.395183962840729
+        },
+        {
+          "step": 275,
+          "loss": 0.3311
+        },
+        {
+          "step": 300,
+          "loss": 0.3318
+        },
+        {
+          "step": 325,
+          "loss": 0.3114
+        },
+        {
+          "step": 350,
+          "loss": 0.2982
+        },
+        {
+          "step": 375,
+          "loss": 0.3193
+        },
+        {
+          "step": 400,
+          "loss": 0.2982
+        },
+        {
+          "step": 425,
+          "loss": 0.2539
+        },
+        {
+          "step": 450,
+          "loss": 0.2797
+        },
+        {
+          "step": 475,
+          "loss": 0.2505
+        },
+        {
+          "step": 500,
+          "loss": 0.1624
+        },
+        {
+          "step": 500,
+          "eval_loss": 0.275127112865448,
+          "eval_wer": 25.7015306122449,
+          "eval_cer": 18.176262070651507
+        },
+        {
+          "step": 525,
+          "loss": 0.1448
+        },
+        {
+          "step": 550,
+          "loss": 0.1529
+        },
+        {
+          "step": 575,
+          "loss": 0.1369
+        },
+        {
+          "step": 600,
+          "loss": 0.1402
+        },
+        {
+          "step": 625,
+          "loss": 0.1596
+        },
+        {
+          "step": 650,
+          "loss": 0.143
+        },
+        {
+          "step": 675,
+          "loss": 0.1519
+        },
+        {
+          "step": 700,
+          "loss": 0.161
+        },
+        {
+          "step": 725,
+          "loss": 0.1405
+        },
+        {
+          "step": 750,
+          "loss": 0.1366
+        },
+        {
+          "step": 750,
+          "eval_loss": 0.24241316318511963,
+          "eval_wer": 14.34948979591837,
+          "eval_cer": 10.646620217577313
+        },
+        {
+          "step": 775,
+          "loss": 0.1431
+        },
+        {
+          "step": 800,
+          "loss": 0.1357
+        },
+        {
+          "step": 825,
+          "loss": 0.1271
+        },
+        {
+          "step": 850,
+          "loss": 0.1212
+        },
+        {
+          "step": 875,
+          "loss": 0.1438
+        },
+        {
+          "step": 900,
+          "loss": 0.1334
+        },
+        {
+          "step": 925,
+          "loss": 0.1433
+        },
+        {
+          "step": 950,
+          "loss": 0.124
+        },
+        {
+          "step": 975,
+          "loss": 0.1044
+        },
+        {
+          "step": 1000,
+          "loss": 0.0685
+        },
+        {
+          "step": 1000,
+          "eval_loss": 0.23442599177360535,
+          "eval_wer": 21.81122448979592,
+          "eval_cer": 20.48649309375382
+        },
+        {
+          "step": 1000
+        }
+      ],
+      "checkpoint": "/kaggle/working/h40",
+      "clips": 15434,
+      "hours": 40.0,
+      "speakers": 149,
+      "scripted_pct": 77.5,
+      "epochs": 1.04,
+      "anchor_placeholder": {
+        "wer": 14.94,
+        "cer": 9.86,
+        "ci95": [
+          6.76,
+          21.34
+        ],
+        "n": 300,
+        "beams": 1,
+        "language": "swahili",
+        "utt_file": "utt_h40_anchor_placeholder.json"
+      },
+      "anchor_auto": {
+        "wer": 14.94,
+        "cer": 9.86,
+        "ci95": [
+          6.76,
+          21.34
+        ],
+        "n": 300,
+        "beams": 1,
+        "language": null,
+        "utt_file": "utt_h40_anchor_auto.json"
+      },
+      "nchlt": {
+        "wer": 30.16,
+        "cer": 14.9,
+        "ci95": [
+          25.28,
+          36.01
+        ],
+        "n": 2889,
+        "beams": 1,
+        "language": "swahili",
+        "utt_file": "utt_h40_nchlt.json"
+      }
+    },
+    "h40-base": {
+      "params_m": 72.6,
+      "model_id": "openai/whisper-base",
+      "lr": 5e-05,
+      "batch": 8,
+      "accum": 2,
+      "optim": "adamw_torch",
+      "steps": 1000,
+      "train_minutes": 49.4,
+      "history": [
+        {
+          "step": 25,
+          "loss": 3.1077
+        },
+        {
+          "step": 50,
+          "loss": 1.5679
+        },
+        {
+          "step": 75,
+          "loss": 1.0325
+        },
+        {
+          "step": 100,
+          "loss": 0.812
+        },
+        {
+          "step": 125,
+          "loss": 0.6792
+        },
+        {
+          "step": 150,
+          "loss": 0.5995
+        },
+        {
+          "step": 175,
+          "loss": 0.529
+        },
+        {
+          "step": 200,
+          "loss": 0.4632
+        },
+        {
+          "step": 225,
+          "loss": 0.4652
+        },
+        {
+          "step": 250,
+          "loss": 0.4666
+        },
+        {
+          "step": 250,
+          "eval_loss": 0.4440942704677582,
+          "eval_wer": 67.66581632653062,
+          "eval_cer": 31.585380760298253
+        },
+        {
+          "step": 275,
+          "loss": 0.4002
+        },
+        {
+          "step": 300,
+          "loss": 0.4081
+        },
+        {
+          "step": 325,
+          "loss": 0.3804
+        },
+        {
+          "step": 350,
+          "loss": 0.3653
+        },
+        {
+          "step": 375,
+          "loss": 0.3891
+        },
+        {
+          "step": 400,
+          "loss": 0.3659
+        },
+        {
+          "step": 425,
+          "loss": 0.3122
+        },
+        {
+          "step": 450,
+          "loss": 0.3385
+        },
+        {
+          "step": 475,
+          "loss": 0.3111
+        },
+        {
+          "step": 500,
+          "loss": 0.2104
+        },
+        {
+          "step": 500,
+          "eval_loss": 0.32572025060653687,
+          "eval_wer": 31.505102040816325,
+          "eval_cer": 14.765921036548098
+        },
+        {
+          "step": 525,
+          "loss": 0.1946
+        },
+        {
+          "step": 550,
+          "loss": 0.2019
+        },
+        {
+          "step": 575,
+          "loss": 0.181
+        },
+        {
+          "step": 600,
+          "loss": 0.1875
+        },
+        {
+          "step": 625,
+          "loss": 0.21
+        },
+        {
+          "step": 650,
+          "loss": 0.1866
+        },
+        {
+          "step": 675,
+          "loss": 0.1949
+        },
+        {
+          "step": 700,
+          "loss": 0.2112
+        },
+        {
+          "step": 725,
+          "loss": 0.1899
+        },
+        {
+          "step": 750,
+          "loss": 0.1809
+        },
+        {
+          "step": 750,
+          "eval_loss": 0.2748766243457794,
+          "eval_wer": 23.91581632653061,
+          "eval_cer": 13.299107688546632
+        },
+        {
+          "step": 775,
+          "loss": 0.1838
+        },
+        {
+          "step": 800,
+          "loss": 0.184
+        },
+        {
+          "step": 825,
+          "loss": 0.1737
+        },
+        {
+          "step": 850,
+          "loss": 0.1614
+        },
+        {
+          "step": 875,
+          "loss": 0.1907
+        },
+        {
+          "step": 900,
+          "loss": 0.1761
+        },
+        {
+          "step": 925,
+          "loss": 0.1931
+        },
+        {
+          "step": 950,
+          "loss": 0.166
+        },
+        {
+          "step": 975,
+          "loss": 0.1458
+        },
+        {
+          "step": 1000,
+          "loss": 0.103
+        },
+        {
+          "step": 1000,
+          "eval_loss": 0.2678662836551666,
+          "eval_wer": 15.051020408163266,
+          "eval_cer": 6.820682068206821
+        },
+        {
+          "step": 1000
+        }
+      ],
+      "checkpoint": "/kaggle/working/h40-base",
+      "clips": 15434,
+      "hours": 40.0,
+      "speakers": 149,
+      "scripted_pct": 77.5,
+      "epochs": 1.04,
+      "anchor_placeholder": {
+        "wer": 18.11,
+        "cer": 9.73,
+        "ci95": [
+          9.74,
+          25.42
+        ],
+        "n": 300,
+        "beams": 1,
+        "language": "swahili",
+        "utt_file": "utt_h40-base_anchor_placeholder.json"
+      },
+      "anchor_auto": {
+        "wer": 18.11,
+        "cer": 9.73,
+        "ci95": [
+          9.74,
+          25.42
+        ],
+        "n": 300,
+        "beams": 1,
+        "language": null,
+        "utt_file": "utt_h40-base_anchor_auto.json"
+      },
+      "nchlt": {
+        "wer": 56.16,
+        "cer": 34.36,
+        "ci95": [
+          47.57,
+          65.29
+        ],
+        "n": 2889,
+        "beams": 1,
+        "language": "swahili",
+        "utt_file": "utt_h40-base_nchlt.json"
+      }
+    }
+  }
+}
