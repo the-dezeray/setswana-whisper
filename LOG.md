@@ -466,3 +466,34 @@ Paired bootstrap (2,000 resamples; NCHLT clustered by speaker):
 
 Next: `tsn-medium-20` (medium on the 20 h rung, 900 steps) was still running when this entry was
 written; its result will be appended when collected.
+
+## Result: medium at 20 h (15 Dec 2026, ~13:50)
+
+`tsn-medium-20`: whisper-medium (764 M), ANV 20 h rung, 900 steps, LR 2e-5, Adafactor 4x4,
+effective batch 16, linear schedule, greedy. 473 min of training (7.9 h), 1.87 epochs.
+
+| run | model | params | data | steps | epochs | train min | anchor WER | CER | NCHLT WER | CER |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 20 h | small | 242 M | 20 h | 1,000 | 2.07 | 167 | 14.79 | 7.86 | 33.35 | 15.53 |
+| 20 h | medium | 764 M | 20 h | 900 | 1.87 | 473 | **14.43** | 7.13 | **32.91** | 16.76 |
+
+Paired (same clips, same order, 2,000 resamples; NCHLT clustered by speaker):
+
+| comparison | anchor | NCHLT |
+|---|---|---|
+| small 20 h vs medium 20 h | +0.36 (-2.60 to +2.64) ns | +0.44 (-3.01 to +4.45) ns |
+| small 40 h vs medium 20 h | +0.50 (-3.67 to +5.52) ns | -2.75 (-6.93 to +2.23) ns |
+
+### What this says
+
+- **Capacity is not the lever at 20 h.** Doubling parameters buys 0.36 WER in-domain and 0.44
+  externally, both indistinguishable from zero, for 2.8x the training time (473 vs 167 min).
+- **Medium does not beat small on the 40 h rung either** (NCHLT -2.75, CI crosses zero), so the
+  extra parameters do not buy the one thing that mattered, the external score.
+- **The model-size ranking at 7.64 h was a compute artefact.** In the sweep medium looked 2.3 WER
+  better than small, but small was capped at 872 steps and medium at 654; with epochs matched at
+  20 h the gap vanishes.
+- Together with the base epoch probe, the picture is: what buys WER here is **epochs and data
+  diversity**, not parameters. small stays the right release base; medium costs 2.8x for noise.
+
+Quota after this run: 27.25 h used, 2.75 h left, reset 19 Dec.

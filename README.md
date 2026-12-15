@@ -3,7 +3,7 @@
 Fine-tuning OpenAI Whisper for **Setswana (`tsn`)** and documenting the method in enough detail to
 reproduce it. The goal is a usable model plus a technical report — not a leaderboard position.
 
-**Status:** data ladder and base-epoch probes complete (14 December 2026); `tsn-medium-20` running.
+**Status:** ladder, base-epoch and medium probes complete (15 December 2026); next runs after the 19 Dec quota reset.
 Numbers below are measured, not projected.
 
 ## Results so far
@@ -39,6 +39,7 @@ Same anchor and the same 2,889 official NCHLT test clips for every row. Greedy d
 | 40 h base | whisper-base | 15,434 | 149 | 1.04 | 1,000 | 18.11 | 56.16 |
 | 40 h base 2 ep | whisper-base | 15,434 | 149 | 2.07 | 2,000 | 13.43 | 47.34 |
 | 40 h base 4 ep | whisper-base | 15,434 | 149 | 4.15 | 4,000 | **12.62** | 34.25 |
+| 20 h medium | whisper-medium | 7,715 | 76 | 1.87 | 900 | 14.43 | 32.91 |
 | teacher (frozen, not trained) | turbo-tsn | — | — | — | — | **10.55** | **24.30** |
 
 - In-domain, more data helps up to 20 h: 7.64 → 20 h is **+4.07 WER**, paired 95% CI +2.55 to
@@ -46,6 +47,9 @@ Same anchor and the same 2,889 official NCHLT test clips for every row. Greedy d
 - Out-of-domain the gain arrives later: 20 → 40 h is **−3.19 WER** on NCHLT (CI −5.13 to −0.40).
 - The frozen teacher loses **13.75 WER** on NCHLT (10.55 → 24.30), so it is not a clean distillation
   source outside ANV either.
+- **Medium buys nothing.** At 20 h, medium (764 M) scores 14.43 / 32.91 against small's
+  14.79 / 33.35 — paired differences +0.36 and +0.44, both CIs cross zero — for 2.8× the
+  training time (473 vs 167 min). The 7.64 h sweep's size ranking was a compute artefact.
 - The 1,000-step base probe was **under-trained**, not capacity-limited: 1.04 epochs. At 4,000
   steps (202 min of training vs small's 175.5 min for 1,000 steps) base reaches 12.62 anchor and
   34.25 NCHLT. Against small at 40 h the paired differences are +2.32 anchor and −4.10 NCHLT —
