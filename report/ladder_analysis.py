@@ -160,7 +160,7 @@ def main():
     for a_tag, b_tag in [("h7", "h20"), ("h20", "h40"), ("h7", "h40"),
                          ("h40", "h40-base"), ("h40", "b40-e2"), ("h40", "b40-e4"),
                          ("h40-base", "b40-e2"), ("h40-base", "b40-e4"),
-                         ("b40-e2", "b40-e4")]:
+                         ("b40-e2", "b40-e4"), ("h20", "m20"), ("h40", "m20")]:
         if a_tag not in runs or b_tag not in runs:
             continue
         for key, label, clustered in [("anchor_placeholder", "anchor", False),

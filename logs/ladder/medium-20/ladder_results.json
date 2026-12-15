@@ -1,0 +1,236 @@
+{
+  "dataset": "medium-20",
+  "anchor_n": 300,
+  "anchor_hours": 0.68,
+  "anchor_speakers": 8,
+  "anchor_fingerprint": "1be8cd6ef00869d6",
+  "anchor_scripted_pct": 87.0,
+  "nchlt_n": 2889,
+  "ladder": {
+    "first_fp": "2aa0f746cefd3a89",
+    "first_hours": 7.64,
+    "20.0": 7715
+  },
+  "ladder_total_hours": 20.0,
+  "runs": {
+    "m20": {
+      "params_m": 763.9,
+      "model_id": "openai/whisper-medium",
+      "lr": 2e-05,
+      "batch": 4,
+      "accum": 4,
+      "optim": "adafactor",
+      "steps": 900,
+      "train_minutes": 473.2,
+      "history": [
+        {
+          "step": 25,
+          "loss": 2.465
+        },
+        {
+          "step": 50,
+          "loss": 1.0116
+        },
+        {
+          "step": 75,
+          "loss": 0.6982
+        },
+        {
+          "step": 100,
+          "loss": 0.5596
+        },
+        {
+          "step": 125,
+          "loss": 0.4449
+        },
+        {
+          "step": 150,
+          "loss": 0.3725
+        },
+        {
+          "step": 175,
+          "loss": 0.3462
+        },
+        {
+          "step": 200,
+          "loss": 0.3036
+        },
+        {
+          "step": 225,
+          "loss": 0.2812
+        },
+        {
+          "step": 250,
+          "loss": 0.2648
+        },
+        {
+          "step": 250,
+          "eval_loss": 0.32665374875068665,
+          "eval_wer": 17.72959183673469,
+          "eval_cer": 7.004033736707004
+        },
+        {
+          "step": 275,
+          "loss": 0.1709
+        },
+        {
+          "step": 300,
+          "loss": 0.1642
+        },
+        {
+          "step": 325,
+          "loss": 0.1546
+        },
+        {
+          "step": 350,
+          "loss": 0.1674
+        },
+        {
+          "step": 375,
+          "loss": 0.1769
+        },
+        {
+          "step": 400,
+          "loss": 0.1671
+        },
+        {
+          "step": 425,
+          "loss": 0.1521
+        },
+        {
+          "step": 450,
+          "loss": 0.1336
+        },
+        {
+          "step": 475,
+          "loss": 0.1475
+        },
+        {
+          "step": 500,
+          "loss": 0.0683
+        },
+        {
+          "step": 500,
+          "eval_loss": 0.2778332531452179,
+          "eval_wer": 14.540816326530612,
+          "eval_cer": 6.380638063806381
+        },
+        {
+          "step": 525,
+          "loss": 0.0565
+        },
+        {
+          "step": 550,
+          "loss": 0.0524
+        },
+        {
+          "step": 575,
+          "loss": 0.0538
+        },
+        {
+          "step": 600,
+          "loss": 0.0559
+        },
+        {
+          "step": 625,
+          "loss": 0.0627
+        },
+        {
+          "step": 650,
+          "loss": 0.0631
+        },
+        {
+          "step": 675,
+          "loss": 0.0423
+        },
+        {
+          "step": 700,
+          "loss": 0.0494
+        },
+        {
+          "step": 725,
+          "loss": 0.0602
+        },
+        {
+          "step": 750,
+          "loss": 0.0214
+        },
+        {
+          "step": 750,
+          "eval_loss": 0.28471383452415466,
+          "eval_wer": 15.178571428571427,
+          "eval_cer": 6.075051949639408
+        },
+        {
+          "step": 775,
+          "loss": 0.0143
+        },
+        {
+          "step": 800,
+          "loss": 0.0155
+        },
+        {
+          "step": 825,
+          "loss": 0.0241
+        },
+        {
+          "step": 850,
+          "loss": 0.0125
+        },
+        {
+          "step": 875,
+          "loss": 0.0161
+        },
+        {
+          "step": 900,
+          "loss": 0.0161
+        },
+        {
+          "step": 900
+        }
+      ],
+      "checkpoint": "/kaggle/working/m20",
+      "clips": 7715,
+      "hours": 20.0,
+      "speakers": 76,
+      "scripted_pct": 76.3,
+      "epochs": 1.87,
+      "anchor_placeholder": {
+        "wer": 14.43,
+        "cer": 7.13,
+        "ci95": [
+          6.42,
+          24.37
+        ],
+        "n": 300,
+        "beams": 1,
+        "language": "swahili",
+        "utt_file": "utt_m20_anchor_placeholder.json"
+      },
+      "anchor_auto": {
+        "wer": 14.43,
+        "cer": 7.13,
+        "ci95": [
+          6.42,
+          24.37
+        ],
+        "n": 300,
+        "beams": 1,
+        "language": null,
+        "utt_file": "utt_m20_anchor_auto.json"
+      },
+      "nchlt": {
+        "wer": 32.91,
+        "cer": 16.76,
+        "ci95": [
+          29.52,
+          36.07
+        ],
+        "n": 2889,
+        "beams": 1,
+        "language": "swahili",
+        "utt_file": "utt_m20_nchlt.json"
+      }
+    }
+  }
+}

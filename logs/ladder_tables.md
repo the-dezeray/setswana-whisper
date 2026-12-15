@@ -31,6 +31,7 @@ _teacher source: `logs\ladder\teacher\teacher_results.json`_
 | 40 h base | whisper-base | 15434 | 40.00 | 149 | 77.5% | 1.04 | 18.11 | 9.73 | 9.74-25.42 | 56.16 | 47.57-65.29 |
 | 40 h base 2 ep | whisper-base | 15434 | 40.00 | 149 | 77.5% | 2.07 | 13.43 | 7.12 | 6.22-20.88 | 47.34 | 40.11-55.43 |
 | 40 h base 4 ep | whisper-base | 15434 | 40.00 | 149 | 77.5% | 4.15 | 12.62 | 5.87 | 5.22-19.64 | 34.25 | 30.12-39.48 |
+| 20 h medium | whisper-medium | 7715 | 20.00 | 76 | 76.3% | 1.87 | 14.43 | 7.13 | 6.42-24.37 | 32.91 | 29.52-36.07 |
 
 ## Paired rung deltas (same clips, same order, 2,000 resamples)
 
@@ -54,4 +55,8 @@ _teacher source: `logs\ladder\teacher\teacher_results.json`_
 | h40-base vs b40-e4 | nchlt | +21.90 | +15.77 to +27.93 | clear |
 | b40-e2 vs b40-e4 | anchor | +0.81 | -0.04 to +1.64 | not distinguishable |
 | b40-e2 vs b40-e4 | nchlt | +13.09 | +4.60 to +20.83 | clear |
+| h20 vs m20 | anchor | +0.36 | -2.60 to +2.64 | not distinguishable |
+| h20 vs m20 | nchlt | +0.44 | -3.01 to +4.45 | not distinguishable |
+| h40 vs m20 | anchor | +0.50 | -3.67 to +5.52 | not distinguishable |
+| h40 vs m20 | nchlt | -2.75 | -6.93 to +2.23 | not distinguishable |
 
